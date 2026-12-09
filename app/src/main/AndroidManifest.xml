@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ LibreAV - Anti-malware for Android using machine learning
+  ~ Copyright (C) 2020 Project Matris
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+  
+<!--
+  ~ Mostonet Anti-Malware for Android
+  ~ Copyright (C) 2022 Mostonet Cybersecurity
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->  
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:dist="http://schemas.android.com/apk/distribution"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission-sdk-23 android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <application
+        android:requestLegacyExternalStorage="false"
+        android:usesCleartextTraffic="true"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Anti-Malware"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:largeHeap="true"
+        android:theme="@style/AppTheme"
+        tools:targetApi="q">
+        <activity
+            android:name="com.mostonet.antimalware.activities.SplashActivity"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.mostonet.antimalware.activities.MainActivity"
+            android:label="@string/emptystring"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name="com.mostonet.antimalware.settings.SettingsActivity"
+            android:label="@string/settings_title"
+            android:parentActivityName="com.mostonet.antimalware.activities.MainActivity"
+            android:theme="@style/AppTheme">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.mostonet.antimalware.activities.MainActivity" />
+        </activity>
+        <activity
+            android:name="com.mostonet.antimalware.activities.HelpActivity"
+            android:label="@string/help_title"
+            android:parentActivityName="com.mostonet.antimalware.activities.MainActivity"
+            android:theme="@style/AppTheme">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.mostonet.antimalware.activities.MainActivity" />
+        </activity>
+        <activity
+            android:name="com.mostonet.antimalware.activities.ScanActivity"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name="com.mostonet.antimalware.activities.ResultActivity"
+            android:parentActivityName="com.mostonet.antimalware.activities.MainActivity"
+            android:theme="@style/AppTheme">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.mostonet.antimalware.activities.MainActivity" />
+        </activity>
+        <activity android:name="com.mostonet.antimalware.activities.AppDetails"
+            android:theme="@style/AppTheme"/>
+        <activity android:name="com.mostonet.antimalware.activities.CustomScanActivity"
+            android:parentActivityName="com.mostonet.antimalware.activities.MainActivity"
+            android:theme="@style/AppTheme"/>
+        <receiver
+            android:name="com.mostonet.antimalware.receiver.AppListener"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter android:priority="100">
+                <action android:name="android.intent.action.PACKAGE_ADDED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.mostonet.antimalware.receiver.BootCompletedReceiver"
+            android:directBootAware="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="com.mostonet.antimalware.services.RealTimeService"
+            android:foregroundServiceType="specialUse"
+            android:enabled="true" />
+    </application>
+
+    <dist:module dist:instant="true" />
+
+</manifest>

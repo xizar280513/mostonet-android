@@ -1,0 +1,126 @@
+/*
+ * LibreAV - Anti-malware for Android using machine learning
+ * Copyright (C) 2020 Project Matris
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+/*
+ * Mostonet Anti-Malware for Android using:
+ * - Machine Learning
+ * - Heuristics engine
+ * - Signature and Certificate
+ * - Stalkerware and Watchware detection
+ *
+ * Copyright (C) 2022 Walter Mostosi
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+apply plugin: 'com.android.application'
+def versionMajor = 3
+def versionMinor = 0
+def versionPatch = 3
+android {
+    signingConfigs {
+        debug {
+            storeFile file('C:\\Sviluppo\\Mostonet\\Altro\\Android\\Key\\keystore.jks')
+            keyAlias 'upload'
+            keyPassword ''
+            storePassword ''
+        }
+        release {
+            storeFile file('C:\\Sviluppo\\Mostonet\\Altro\\Android\\Key\\keystore.jks')
+            storePassword ''
+            keyAlias 'upload'
+            keyPassword ''
+        }
+    }
+    compileSdk 37
+    defaultConfig {
+        applicationId 'com.mostonet.antimalware'
+        minSdk 23
+        targetSdk 37
+        versionCode versionMajor * 10000 + versionMinor * 100 + versionPatch
+        versionName "${versionMajor}.${versionMinor}.${versionPatch}"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables.useSupportLibrary = true
+        signingConfig signingConfigs.release
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+			shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            resValue "string","app_version",
+            "${defaultConfig.versionName}"
+        }
+        debug {
+            versionNameSuffix ".debug"
+            resValue "string","app_version",
+                    "${defaultConfig.versionName}${versionNameSuffix}"
+            applicationIdSuffix 'com.mostonet.antimalware'
+        }
+    }
+    androidResources {
+        noCompress 'tflite'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    dependenciesInfo {
+        includeInApk true
+        includeInBundle true
+    }
+    buildToolsVersion '36.1.0'
+    ndkVersion '29.0.14206865'
+    namespace 'com.mostonet.antimalware'
+
+    buildFeatures {
+        viewBinding false
+        resValues = true
+    }
+    compileSdkMinor 0
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
+    implementation 'androidx.preference:preference:1.2.1'
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'com.google.ai.edge.litert:litert:2.1.6'
+    implementation 'com.google.ai.edge.litert:litert-api:2.1.6'
+    implementation 'com.google.ai.edge.litert:litert-support:1.4.2'
+    implementation 'com.google.ai.edge.litert:litert-metadata:1.4.2'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.4.10'
+    implementation 'com.github.nekocode:Badge:2.1'
+}
+
+repositories {
+    mavenCentral()
+}
